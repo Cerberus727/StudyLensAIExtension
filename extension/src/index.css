@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global Reset ──────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #0a0a0f;
+  color: #e2e8f0;
+}
+
+/* ── Scrollbar Styling ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* ── Glass Morphism Utilities ──────────────────────────── */
+@layer components {
+  .glass {
+    background: rgba(15, 15, 26, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 92, 246, 0.12);
+  }
+
+  .glass-card {
+    background: rgba(19, 19, 31, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .glass-card-hover {
+    transition: all 0.2s ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(139, 92, 246, 0.35);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(139, 92, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-brand-500 to-brand-600 text-white font-semibold rounded-xl px-5 py-3;
+    @apply transition-all duration-200;
+    @apply hover:from-brand-400 hover:to-brand-500;
+    @apply active:scale-95;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35), 0 0 0 1px rgba(139, 92, 246, 0.2);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 24px rgba(124, 58, 237, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.4);
+  }
+
+  .btn-secondary {
+    @apply bg-surface-700 text-slate-300 font-medium rounded-xl px-4 py-2;
+    @apply border border-surface-500;
+    @apply transition-all duration-200;
+    @apply hover:bg-surface-600 hover:text-white hover:border-brand-500/30;
+    @apply active:scale-95;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+    @apply bg-brand-900/60 text-brand-300 border border-brand-800/50;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold;
+    @apply bg-surface-600 text-slate-400;
+  }
+
+  .section-header {
+    @apply text-xs font-semibold uppercase tracking-widest text-slate-500;
+  }
+
+  .tab-btn {
+    @apply flex flex-col items-center gap-1 px-3 py-2.5 rounded-xl text-xs font-medium;
+    @apply text-slate-500 transition-all duration-200;
+    @apply hover:text-slate-300 hover:bg-surface-600/50;
+  }
+
+  .tab-btn.active {
+    @apply text-brand-400 bg-brand-900/30;
+    box-shadow: inset 0 1px 0 rgba(139, 92, 246, 0.1);
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(30, 30, 53, 0.8) 25%,
+      rgba(45, 45, 80, 0.9) 50%,
+      rgba(30, 30, 53, 0.8) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+    border-radius: 6px;
+  }
+
+  /* Message bubbles */
+  .msg-user {
+    @apply ml-auto max-w-[85%] px-4 py-3 rounded-2xl rounded-tr-sm text-sm text-white leading-relaxed;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+  }
+
+  /* msg-ai is now just a transparent wrapper — section cards style themselves */
+  .msg-ai {
+    @apply w-full text-sm text-slate-200;
+  }
+
+  /* Typing dots */
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.6);
+    animation: typing 1.2s infinite;
+  }
+
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Timeline item */
+  .timeline-item {
+    @apply flex items-start gap-3 p-3 rounded-xl cursor-pointer;
+    @apply transition-all duration-150;
+    @apply hover:bg-surface-600/50;
+    @apply relative;
+  }
+
+  .timeline-item:hover .timeline-dot {
+    @apply bg-brand-400;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.6);
+  }
+
+  .timeline-dot {
+    @apply w-2 h-2 rounded-full bg-surface-400 mt-1.5 flex-shrink-0;
+    @apply transition-all duration-150;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #a78bfa, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Status dot */
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+    animation: pulse 2s infinite;
+  }
+
+  .status-dot.processing {
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+  }
+
+  .status-dot.error {
+    background: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+    animation: none;
+  }
+
+  /* Input field */
+  .ai-input {
+    @apply w-full bg-surface-700 border border-surface-500 rounded-xl px-4 py-3;
+    @apply text-sm text-slate-200 placeholder-slate-600;
+    @apply outline-none transition-all duration-200;
+    @apply resize-none;
+  }
+
+  .ai-input:focus {
+    @apply border-brand-500/50;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  }
+}
+
+/* ── Keyframe Animations ─────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.2; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(124, 58, 237, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(124, 58, 237, 0.6); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+/* ── Markdown Prose Typography ──────────────────────────── */
+.md-prose {
+  line-height: 1.65;
+}
+.md-prose > * + * {
+  margin-top: 0.5rem;
+}
+.md-prose p:last-child {
+  margin-bottom: 0;
+}
+/* Ensure highlight.js code blocks inherit our dark background */
+.md-prose pre .hljs,
+.md-prose pre code.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+/* Remove default highlight.js rounded corners — our wrapper handles them */
+.md-prose pre {
+  border-radius: 0;
+  margin: 0;
+  background: transparent;
+}
+

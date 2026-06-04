@@ -1,0 +1,30 @@
+# ── Python ────────────────────────────────────────────────────
+.env
+*.env
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.log
+
+# ── Generated output ─────────────────────────────────────────
+generated_pdfs/
+
+# ── Node / Extension ─────────────────────────────────────────
+extension/node_modules/
+extension/dist/
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
